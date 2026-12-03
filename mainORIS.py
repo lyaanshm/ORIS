@@ -1,4 +1,4 @@
-from ranger import Ranger
+from ranger import Ranger #i test first, later farah can add her's
 
 ranger1 = Ranger("R001", "Aiman", "Senior Ranger")
 ranger2 = Ranger("R002", "Sarah", "Junior Ranger")
