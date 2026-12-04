@@ -1,6 +1,6 @@
 from orangutan import Orangutan
 
-class InfantOU(Orangutan):
+class InfantOrangutan(Orangutan):
     def __init__(self, id, name, milk_schedule):
         super().__init__(id, name)
         self.milk_schedule = milk_schedule
@@ -11,7 +11,7 @@ class InfantOU(Orangutan):
     def train(self):
         pass
 
-class JuvenileOU(Orangutan):
+class JuvenileOrangutan(Orangutan):
     def __init__(self, id, name, training_hours):
         super().__init__(id, name)
         self.training_hours = training_hours
@@ -22,7 +22,7 @@ class JuvenileOU(Orangutan):
     def train(self):
         return f"{self.name} trains for {self.training_hours} hours a day."
 
-class AdultOU(Orangutan):
+class AdultOrangutan(Orangutan):
     def __init__(self, id, name, territory):
         super().__init__(id, name)
         self.territory = territory
