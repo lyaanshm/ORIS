@@ -1,16 +1,15 @@
 from abc import ABC, abstractmethod
 
 class CareActivity(ABC):
-
-    def __init__(self, animal_id: int, day: str, ranger_id: int) -> None:
+    def __init__(self, animal_id, day, ranger_id):
         self.animal_id = animal_id
         self.day = day
         self.ranger_id = ranger_id
 
     @abstractmethod
-    def label(self) -> str:
-        """return a label describing the activity"""
+    def label(self):
+        """Return a label describing the activity."""
 
     @abstractmethod
-    def validate(self) -> bool:
-        """validate the activity data"""
+    def validate(self):
+        """Validate the activity data."""
