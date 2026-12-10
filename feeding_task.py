@@ -1,23 +1,15 @@
 from care_activity import CareActivity
 
 class FeedingTask(CareActivity):
-    
-    def __init__(
-        self,
-        animal_id: int,
-        day: str,
-        time: str,
-        food: str,
-        ranger_id: int,
-    ) -> None:
+    def __init__(self, animal_id, day, time, food, ranger_id):
         super().__init__(animal_id=animal_id, day=day, ranger_id=ranger_id)
         self.time = time
         self.food = food
 
-    def label(self) -> str:
+    def label(self):
         return "Feeding"
 
-    def validate(self) -> bool:
+    def validate(self):
         return (
             isinstance(self.animal_id, int)
             and self.animal_id > 0
