@@ -12,7 +12,7 @@ class FeedingTask(CareActivity):
     def label(self):
         return "Feeding"
 
-    # [R3] Inheritance: Implements abstract method validate() from CareActivity plus feeding-specific checks
+    # [R5] Inheritance: Implements abstract method validate() from CareActivity plus feeding-specific checks
     def validate(self):
         if (
             not isinstance(self.animal_id, int)
