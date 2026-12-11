@@ -21,6 +21,7 @@ class OtherWildlife(Animal):
         return OtherWildlife.ENRICHMENT.get(self.species, "General enrichment toys")
 
     # [R5] Inheritance: Implements abstract method eat() required by the Animal base class.
+    # [R6] Polymorphism: Overrides eat() with species-specific feeding output for other wildlife.
     def eat(self):
         return f"{self.name} the {self.species} is eating"
 
