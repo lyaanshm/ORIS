@@ -117,6 +117,7 @@ def oop_tour(school, ranger1, juvenile, infant, adult,
     print("\nSame Method: eat()")
     animals = [infant, juvenile, adult]
 
+    # [R6] Polymorphism: Overrides eat() for other wildlife species
     for animal in animals:
         print(animal.eat())
 
