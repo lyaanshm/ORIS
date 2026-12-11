@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 
+# [R4] Abstraction: Animal(ABC) acts as base class
 class Animal(ABC):
     """Abstract parent class representing animals at the rehabilitation centre."""
     
@@ -20,10 +21,12 @@ class Animal(ABC):
     def display_name(self):
         return f"{self.name} ({self.species})"
 
+    # [R4] Abstraction: Enforces child classes to implement eat() for animal feeding behavior
     @abstractmethod
     def eat(self):
         pass
 
+    # [R4] Abstraction: Enforces child classes to implement health_status() for health reporting
     @abstractmethod
     def health_status(self):
         pass
