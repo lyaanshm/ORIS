@@ -1,6 +1,8 @@
-class Lesson:
-    """Represents a rehabilitation lesson for orangutans."""
-    def __init__(self, lesson_name, skill_type, skill_gained):
+class Lesson:  #[R1] Classes & objects 
+    """Represents a rehabilitation lesson for orangutans.""" #[R10] Code organisation 
+
+    def __init__(self, lesson_name, skill_type, skill_gained): #[R2] Constructors & state 
+
         self.lesson_name = lesson_name
         self.skill_type = skill_type
         self.skill_gained = skill_gained

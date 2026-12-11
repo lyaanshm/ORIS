@@ -1,47 +1,41 @@
-class Ranger:
-    """Represents a ranger responsible for animal care."""
+class Ranger: #[R1] Classes & objects 
+    """Represents a ranger responsible for animal care."""#[R10] Code organisation 
     total_rangers = 0
 
-    def __init__(self, ranger_id, name, role):
+    def __init__(self, ranger_id, name, role):#[R2] Constructors & state 
         self.id = ranger_id
         self.name = name
         self.role = role
 
         Ranger.total_rangers += 1
 
-    # [R3] Encapsulation: Controls how the system reads property getter self._name instead of exposing data.
-    @property
+    @property #[R3] Encapsulation 
     def name(self):
         return self._name
 
-    # [R3] Encapsulation: Checks whether the value is non-empty string before user assign new name.
-    @name.setter
+    @name.setter#[R3] Encapsulation 
     def name(self, value):
         if not isinstance(value, str) or not value.strip():
             raise ValueError("Name cannot be empty.")
 
         self._name = value
 
-    # [R3] Encapsulation: Controls how the system reads property getter self._role instead of exposing data.
-    @property
+    @property#[R3] Encapsulation 
     def role(self):
         return self._role
 
-    # [R3] Encapsulation: Checks whether the value is non-empty string before user assign new role.
-    @role.setter
+    @role.setter#[R3] Encapsulation 
     def role(self, value):
         if not isinstance(value, str) or not value.strip():
             raise ValueError("Role cannot be empty.")
 
         self._role = value
 
-    # [R7] Static Method: Helper method in Ranger to validate non-empty string names without needing instance or class state.
-    @staticmethod
+    @staticmethod #[R7] Class & static methods 
     def validate_name(name):
         return isinstance(name, str) and bool(name.strip())
 
-    # [R7] Class Method: Operates on the Ranger class (cls) to return total_rangers.
-    @classmethod
+    @classmethod #[R7] Class & static methods 
     def get_total_rangers(cls):
         return cls.total_rangers
 

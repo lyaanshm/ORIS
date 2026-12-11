@@ -1,21 +1,21 @@
 from centre_error import ValidateError, CapacityError
 
-class Enclosure:
-    """Manages animal placement and capacity within an enclosure."""
-    def __init__(self, name, capacity):
+class Enclosure:  #[R1] Classes & objects 
+    """Manages animal placement and capacity within an enclosure.""" #[R10] Code organisation 
+
+    def __init__(self, name, capacity): #[R2] Constructors & state 
+
         self.name = name
         self.animals = []
         self.capacity = capacity
 
-    # [R3] Encapsulation: Reading enclosure goes through property
-    @property
+    @property#[R3] Encapsulation 
     def capacity(self):
         return self._capacity
 
-    # [R3] Encapsulation: Updating enclosure goes through capacity.setter
-    @capacity.setter
-    def capacity(self, value):
-        if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
+    @capacity.setter#[R3] Encapsulation 
+    def capacity(self, value): #[R8] Exception handling 
+        if not isinstance(value, int) or isinstance(value, bool) or value <= 0: #[R8] Exception handling 
             raise ValidateError("Capacity must be a positive whole number.")
 
         if value < len(self.animals):
@@ -23,9 +23,9 @@ class Enclosure:
 
         self._capacity = value
 
-    def add_animals(self, animal):
+    def add_animals(self, animal):#[R8] Exception handling 
         if self.is_full():
-            raise CapacityError("The enclosure is already full")
+            raise CapacityError("The enclosure is already full") #[R8] Exception handling 
 
         if animal in self.animals:
             raise ValidateError("This animal is already in the enclosure.")
