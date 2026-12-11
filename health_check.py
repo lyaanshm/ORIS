@@ -1,15 +1,17 @@
 from care_activity import CareActivity
 
-
+# [R5] Inheritance: Child class inherit attributes and abstract contract from CareActivity
 class HealthCheck(CareActivity):
     """Represents a health monitoring activity for an animal."""
     def __init__(self, animal_id, day, observation, ranger_id):
         super().__init__(animal_id, day, ranger_id)
         self.observation = observation
 
+    # [R5] Inheritance: Implements abstract method label() from CareActivity for health check activities.
     def label(self):
         return "Health Check"
 
+    # [R5] Inheritance: Implements abstract method validate() from CareActivity plus observation checks.
     def validate(self):
         if (
             not isinstance(self.animal_id, int)
