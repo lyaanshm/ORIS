@@ -10,6 +10,7 @@ class VisitPolicy:
         """Initialise the visit policy."""
         pass
 
+    # [R7] Class Method: Uses cls to access VisitPolicy.CAPACITY and validate booking capacity.
     @classmethod
     def check_capacity(cls, booked, places):
         if (
