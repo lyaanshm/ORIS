@@ -1,7 +1,7 @@
 
 from animal import Animal
 
-
+# [R5] Inheritance: Child class inherit attributes and abstract contract from Animal
 class Orangutan(Animal):
     """Represents an orangutan undergoing rehabilitation."""
     RELEASE_SKILL = 5
@@ -9,6 +9,7 @@ class Orangutan(Animal):
     def __init__(self, id, name, stage="Unknown", status="Active",
                  zone="A", weight=0.0, care_note=""):
 
+        # [R5] Inheritance: Reuses parent Animal.__init__() to set shared base attributes.
         super().__init__(
             id, name, "Orangutan", stage, status, zone, care_note
         )
@@ -48,9 +49,11 @@ class Orangutan(Animal):
             return "Climbing ropes and puzzle feeders"
         return "Foraging challenges and nest building"
 
+    # [R5] Inheritance: Implements abstract method eat() required by the Animal base class.
     def eat(self):
         return f"{self.name} is eating."
 
+    # [R5] Inheritance: Implements abstract method health_status() required by the Animal base class.
     def health_status(self):
         return self._health_status
 
