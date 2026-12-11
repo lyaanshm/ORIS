@@ -9,10 +9,12 @@ class Ranger:
 
         Ranger.total_rangers += 1
 
+    # [R3] Encapsulation: Controls how the system reads property getter self._name instead of exposing data.
     @property
     def name(self):
         return self._name
 
+    # [R3] Encapsulation: Checks whether the value is non-empty string before user assign new name.
     @name.setter
     def name(self, value):
         if not isinstance(value, str) or not value.strip():
@@ -20,10 +22,12 @@ class Ranger:
 
         self._name = value
 
+    # [R3] Encapsulation: Controls how the system reads property getter self._role instead of exposing data.
     @property
     def role(self):
         return self._role
 
+    # [R3] Encapsulation: Checks whether the value is non-empty string before user assign new role.
     @role.setter
     def role(self, value):
         if not isinstance(value, str) or not value.strip():
