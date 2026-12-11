@@ -1,0 +1,18 @@
+ORIS FOREST SCHOOL REPORT
+=========================
+Animals: 5
+Rangers: 3
+Enclosures: 2
+Lessons: 1
+
+ANIMALS
+1 | Kiki | Orangutan | Healthy | Orangutan Zone A
+2 | Mimi | Orangutan | Healthy | Orangutan Zone A
+3 | Bobo | Orangutan | Healthy | Orangutan Zone A
+4 | Hana | Hornbill | Healthy | Wildlife Zone A
+5 | Yusuf | Orangutan | Sick | Orangutan Zone A
+
+RANGERS
+R001 | Aiman | Senior Ranger
+R002 | Sarah | Junior Ranger
+R003 | MUTALIB ABU ZAHAR | Junior Ranger

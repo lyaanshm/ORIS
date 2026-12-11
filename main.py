@@ -14,10 +14,12 @@ from ReleaseAssessment import ReleaseAssessment
 from animal import Animal
 from orangutan import Orangutan
 
-def oop_tour(school, ranger1, juvenile, infant, adult,
+def oop_tour(school, ranger1, juvenile, infant, adult,    #[R6] Polymorphism 	#[R8] Exception handling   #[R9] User interface 
+
              hornbill, lesson1, feeding_task, health_task,
              release_assessment, alert_types):
-    """Demonstrate the OOP requirements of ORIS."""
+    """Demonstrate the OOP requirements of ORIS.""" #[R10] Code organisation 
+
 
     print("\n===================================")
     print("          ORIS OOP TOUR")
@@ -170,8 +172,9 @@ def oop_tour(school, ranger1, juvenile, infant, adult,
     school.trigger_random_event()
 
 
-def main():
-    """Run the ORIS application."""
+def main(): #[R8] Exception handling  #[R9] User interface 
+    """Run the ORIS application.""" #[R10] Code organisation 
+
 
     school = ForestSchool()
     ranger1 = Ranger("R001", "Aiman", "Senior Ranger")

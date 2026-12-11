@@ -1,10 +1,12 @@
 from alert import Alert
 
-# [R5] Inheritance: Child class inherit attributes and abstract contract from Alert
-class CheckAlert(Alert):
-    """Creates health check alerts for animals."""
 
-    def __init__(self):
+class CheckAlert(Alert): #[R1] Classes & objects #[R5] Inheritance 
+
+    """Creates health check alerts for animals.""" #[R10] Code organisation 
+
+
+    def __init__(self):#[R2] Constructors & state 
         """Initialise a health check alert."""
         # [R5] Inheritance: Calls parent Alert.__init__() to reuse base initialization.
         super().__init__() #overiding

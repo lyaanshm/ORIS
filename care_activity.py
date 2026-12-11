@@ -1,20 +1,19 @@
 from abc import ABC, abstractmethod
 
-# [R4] Abstraction: CareActivity(ABC) acts as base class
-class CareActivity(ABC):
-    """Abstract parent class for animal care activities."""
 
-    def __init__(self, animal_id, day, ranger_id):
+class CareActivity(ABC):  #[R1] Classes & objects #[R4] Abstraction 
+    """Abstract parent class for animal care activities.""" #[R10] Code organisation 
+
+    def __init__(self, animal_id, day, ranger_id):#[R2] Constructors & state 
+
         self.animal_id = animal_id
         self.day = day
         self.ranger_id = ranger_id
 
-    # [R4] Abstraction: Enforces child classes to implement label() to describe the activity
-    @abstractmethod
+    @abstractmethod#[R4] Abstraction 
     def label(self):
         """Return a label describing the activity."""
 
-    # [R4] Abstraction: Enforces child classes to implement validate() for activity data checks
-    @abstractmethod
+    @abstractmethod#[R4] Abstraction 
     def validate(self):
         """Validate the activity data."""

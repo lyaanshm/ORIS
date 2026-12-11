@@ -1,9 +1,11 @@
 from care_activity import CareActivity
 
-# [R5] Inheritance: Child class inherit attributes and abstract contract from CareActivity
-class HealthCheck(CareActivity):
-    """Represents a health monitoring activity for an animal."""
-    def __init__(self, animal_id, day, observation, ranger_id):
+
+class HealthCheck(CareActivity):  #[R1] Classes & objects #[R5] Inheritance 
+
+    """Represents a health monitoring activity for an animal.""" #[R10] Code organisation 
+
+    def __init__(self, animal_id, day, observation, ranger_id): #[R2] Constructors & state 
         super().__init__(animal_id, day, ranger_id)
         self.observation = observation
 

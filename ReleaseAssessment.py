@@ -5,14 +5,16 @@ from centre_error import ValidateError
 
 
 @dataclass
-class ReleaseAssessment:
-    """Evaluates whether an animal is ready for release."""
+class ReleaseAssessment:  #[R1] Classes & objects 
+    """Evaluates whether an animal is ready for release.""" #[R10] Code organisation 
+
     animal: Any
     min_skill: int
     results: str = "Pending"
     _assessed: bool = field(default=False, repr=False)
 
-    def __post_init__(self) -> None:
+    def __post_init__(self) -> None: #[R2] Constructors & state  #[R8] Exception handling 
+
         if self.animal is None:
             raise ValidateError("An animal is required for release assessment.")
         if (

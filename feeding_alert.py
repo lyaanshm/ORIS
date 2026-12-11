@@ -1,11 +1,11 @@
+from alert import Alert 
 
-from alert import Alert
+
+class FeedingAlert(Alert):#[R1] Classes & objects 
+    """Creates feeding reminder alerts for animals.""" #[R10] Code organisation 
 
 
-class FeedingAlert(Alert):
-    """Creates feeding reminder alerts for animals."""
-
-    def __init__(self):
+    def __init__(self): #[R2] Constructors & state 
         """Initialise a feeding alert."""
         super().__init__() #overide
 

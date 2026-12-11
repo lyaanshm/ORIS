@@ -1,30 +1,34 @@
-# [R5] Inheritance: Custom base exception inheriting from Python's built-in Exception class.
-class CentreError(Exception):
-    """Base exception for ORIS centre operations."""
+class CentreError(Exception): #[R8] Exception handling  #[R1] Classes & objects #[R5] Inheritance 
 
-    def __init__(self, message):
+    """Base exception for ORIS centre operations.""" #[R10] Code organisation 
+
+
+    def __init__(self, message):#[R2] Constructors & state 
         super().__init__(message)
 
-# [R5] Inheritance: Child exception class inheriting from CentreError for validation failures.
-class ValidateError(CentreError):
-    """Raised when input validation fails."""
 
-    def __init__(self, message):
-        # [R5] Inheritance: Delegates initialisation of message to parent CentreError.
+class ValidateError(CentreError):#[R8] Exception handling  #[R1] Classes & objects #[R5] Inheritance 
+
+    """Raised when input validation fails.""" #[R10] Code organisation 
+
+
+    def __init__(self, message):#[R2] Constructors & state 
         super().__init__(message)
 
-# [R5] Inheritance: Child exception class inheriting from CentreError for permission errors.
-class AccessDenied(CentreError):
-    """Raised when an action is not permitted."""
 
-    def __init__(self, message):
-        # [R5] Inheritance: Delegates initialization of message to parent CentreError.
+class AccessDenied(CentreError):#[R8] Exception handling  #[R1] Classes & objects #[R5] Inheritance 
+
+    """Raised when an action is not permitted.""" #[R10] Code organisation 
+
+
+    def __init__(self, message):#[R2] Constructors & state 
         super().__init__(message)
 
-# [R5] Inheritance: Child exception class inheriting from CentreError for capacity limits.
-class CapacityError(CentreError):
-    """Raised when capacity limits are exceeded."""
 
-    def __init__(self, message):
-        # [R5] Inheritance: Delegates initialization of message to parent CentreError.
+class CapacityError(CentreError):#[R8] Exception handling  #[R1] Classes & objects  #[R5] Inheritance 
+
+    """Raised when capacity limits are exceeded.""" #[R10] Code organisation 
+
+
+    def __init__(self, message):#[R2] Constructors & state 
         super().__init__(message)

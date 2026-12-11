@@ -1,12 +1,13 @@
 from abc import ABC, abstractmethod
 
-# [R4] Abstraction: Animal(ABC) acts as base class
-class Animal(ABC):
-    """Abstract parent class representing animals at the rehabilitation centre."""
+class Animal(ABC): #[R1] Classes & objects #[R4] Abstraction #[R10] Code organisation 
+
+
+    """Abstract parent class representing animals at the rehabilitation centre.""" #[R10] Code organisation 
     
     total_animals = 0
 
-    def __init__(self, id: int, name, species, age_group, status, zone, care_note=""):
+    def __init__(self, id: int, name, species, age_group, status, zone, care_note=""):#[R2] Constructors & state 
         self.id = id
         self.name = name
         self.species = species
@@ -17,17 +18,14 @@ class Animal(ABC):
 
         Animal.total_animals += 1
 
-    @property
+    @property #[R3] Encapsulation 
     def display_name(self):
         return f"{self.name} ({self.species})"
 
-    # [R4] Abstraction: Enforces child classes to implement eat() for animal feeding behavior
-    @abstractmethod
-    # [R6] Polymorphism: Overrides abstract eat() with base orangutan feeding behavior
-    def eat(self):
+    @abstractmethod#[R4] Abstraction 
+    def eat(self):#[R6] Polymorphism 	
         pass
 
-    # [R4] Abstraction: Enforces child classes to implement health_status() for health reporting
-    @abstractmethod
+    @abstractmethod#[R4] Abstraction 
     def health_status(self):
         pass
