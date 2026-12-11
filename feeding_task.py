@@ -1,6 +1,6 @@
 from care_activity import CareActivity
 
-
+# [R5] Inheritance: Child class inherit attributes and abstract contract from CareActivity
 class FeedingTask(CareActivity):
     """Represents a feeding activity assigned to an animal."""
     def __init__(self, animal_id, day, time, food, ranger_id):
@@ -8,9 +8,11 @@ class FeedingTask(CareActivity):
         self.time = time
         self.food = food
 
+    # [R5] Inheritance: Implements abstract method label() from CareActivity for feeding tasks
     def label(self):
         return "Feeding"
 
+    # [R3] Inheritance: Implements abstract method validate() from CareActivity plus feeding-specific checks
     def validate(self):
         if (
             not isinstance(self.animal_id, int)
