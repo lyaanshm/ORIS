@@ -7,10 +7,12 @@ class Enclosure:
         self.animals = []
         self.capacity = capacity
 
+    # [R3] Encapsulation: Reading enclosure goes through property
     @property
     def capacity(self):
         return self._capacity
 
+    # [R3] Encapsulation: Updating enclosure goes through capacity.setter
     @capacity.setter
     def capacity(self, value):
         if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
