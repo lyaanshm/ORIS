@@ -13,6 +13,7 @@ class Orangutan(Animal):
             id, name, "Orangutan", stage, status, zone, care_note
         )
 
+        # [R3] Encapsulation: Protects orangutan's medical records data.
         self._weight = weight
         self._skill_level = 0
         self._stage = stage
