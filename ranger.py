@@ -35,10 +35,12 @@ class Ranger:
 
         self._role = value
 
+    # [R7] Static Method: Helper method in Ranger to validate non-empty string names without needing instance or class state.
     @staticmethod
     def validate_name(name):
         return isinstance(name, str) and bool(name.strip())
 
+    # [R7] Class Method: Operates on the Ranger class (cls) to return total_rangers.
     @classmethod
     def get_total_rangers(cls):
         return cls.total_rangers
