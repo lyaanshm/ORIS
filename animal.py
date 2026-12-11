@@ -23,6 +23,7 @@ class Animal(ABC):
 
     # [R4] Abstraction: Enforces child classes to implement eat() for animal feeding behavior
     @abstractmethod
+    # [R6] Polymorphism: Overrides abstract eat() with base orangutan feeding behavior
     def eat(self):
         pass
 
