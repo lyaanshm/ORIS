@@ -1,17 +1,20 @@
 from centre_error import ValidateError, CapacityError
 
 
-class VisitPolicy:
-    """Manages visitor booking capacity rules."""
+class VisitPolicy: #[R1] Classes & objects 
+    """Manages visitor booking capacity rules.""" #[R10] Code organisation 
+
 
     CAPACITY = 20
 
-    def __init__(self):
-        """Initialise the visit policy."""
+    def __init__(self):#[R2] Constructors & state 
+        """Initialise the visit policy.""" #[R10] Code organisation 
+
         pass
 
-    @classmethod
-    def check_capacity(cls, booked, places):
+    @classmethod#[R7] Class & static methods 
+
+    def check_capacity(cls, booked, places):#[R8] Exception handling 
         if (
             not isinstance(booked, int)
             or isinstance(booked, bool)

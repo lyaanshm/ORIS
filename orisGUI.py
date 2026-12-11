@@ -1,3 +1,5 @@
+#[R10] Code organisation 
+
 import tkinter as tk
 from tkinter import ttk, messagebox
 from pathlib import Path
@@ -220,7 +222,7 @@ def dashboard_page_refresh_if_needed():
         dashboard_page()
 
 #dashboard--------------------------------------------------------------------------------------------------------------------
-def dashboard_page():
+def dashboard_page(): #[R9] User interface 
     clear_main()
     update_navigation("Dashboard")
     create_header("GOOD DAY, RANGER!", "Here's what is happening at the rehab centre today.")
@@ -275,7 +277,7 @@ def dashboard_page():
         tk.Label(capacity, text="No enclosures registered.", bg=PANEL).pack(anchor="w", padx=14)
 
 #animal------------------------------------------------------------------------------------------------
-def animal_page():
+def animal_page(): #[R9] User interface 
     clear_main()
     update_navigation("Animals")
     create_header("ANIMAL MANAGEMENT", "Register, update and manage orangutans.")
@@ -413,7 +415,7 @@ def animal_page():
     refresh_table()
 
 #ranger---------------------------------------------------------------------------------------
-def ranger_page():
+def ranger_page(): #[R9] User interface 
     clear_main(); update_navigation("Rangers")
     create_header("RANGER MANAGEMENT", "Register and manage rehabilitation centre rangers.")
     stats = tk.Frame(main_area, bg=BG); stats.pack(fill="x", padx=25, pady=(0, 15))
@@ -451,7 +453,7 @@ def ranger_page():
 
 #enclosure-------------------------------------------
 
-def enclosure_page():
+def enclosure_page(): #[R9] User interface 
     """Display enclosure management, habitat photos and animal placement."""
     clear_main()
     update_navigation("Enclosures")
@@ -724,7 +726,7 @@ def enclosure_page():
         "<<TreeviewSelect>>", show_selected_enclosure
     )
 
-    def assign_animal():
+    def assign_animal(): #[R8] Exception handling 
         chosen_animal = animal_choices.get().strip()
         chosen_enclosure = enclosure_choices.get().strip()
 
@@ -781,7 +783,7 @@ def enclosure_page():
         sticky="ew", pady=(3, 8), ipady=5
     )
 
-    def create_enclosure():
+    def create_enclosure(): #[R8] Exception handling 
         name = new_name.get().strip()
 
         try:
@@ -830,7 +832,7 @@ def enclosure_page():
 
 
 #lesson------------------------------------------
-def lesson_page():
+def lesson_page(): #[R9] User interface 
     clear_main(); update_navigation("Lessons")
     create_header("ANIMAL LESSONS", "Schedule, track and evaluate daily survival training, enrichment and skill progress.")
     orangutans=[a for a in school.animals if isinstance(a,Orangutan)]
@@ -867,7 +869,7 @@ def lesson_page():
     tk.Button(form,text="TEACH LESSON",bg=DARK_GREEN,fg=WHITE,bd=0,command=teach).pack(fill="x",padx=12,pady=14,ipady=7)
 
 #lesson--------------------------------------------------------
-def reports_page():
+def reports_page(): #[R9] User interface 
     clear_main(); update_navigation("Reports")
     create_header("REPORTS", "Overview of registered animals, rangers, enclosures and rehabilitation progress.")
     stats=tk.Frame(main_area,bg=BG); stats.pack(fill="x",padx=25,pady=(0,15))
@@ -902,7 +904,7 @@ def export_report():
     except OSError as error: show_error(error)
 
 #setting
-def settings_page():
+def settings_page(): #[R9] User interface 
     clear_main(); update_navigation("Settings")
     create_header("SETTINGS", "System information and ORIS application details.")
     panel=create_panel(main_area,"About ORIS")
@@ -914,7 +916,7 @@ def settings_page():
              bg=PANEL,fg=BLACK,font=("Arial",11),justify="left").pack(anchor="w",padx=18)
 
 
-def show_page(name):
+def show_page(name): #[R9] User interface 
     global current_page
     current_page = name
     page_functions[name]()
@@ -949,9 +951,9 @@ tk.Label(
     fg="#D0DFD3",
     justify="center"
 ).place(relx=0.5, rely=0.88, anchor="center")
-page_functions={"Dashboard":dashboard_page,"Animals":animal_page,"Rangers":ranger_page,
+page_functions={"Dashboard":dashboard_page,"Animals":animal_page,"Rangers":ranger_page,  #[R9] User interface 
                 "Enclosures":enclosure_page,"Lessons":lesson_page,"Reports":reports_page,"Settings":settings_page}
-for page in page_functions:
+for page in page_functions: #[R9] User interface 
     button=tk.Button(sidebar,text=page.upper(),font=("Arial",9,"bold"),bg=DARK_GREEN,fg="#F5F5E9",
                      activebackground=BUTTON_GREEN,activeforeground=DARK_GREEN,bd=0,relief="flat",
                      cursor="hand2",anchor="center",padx=8,pady=11,

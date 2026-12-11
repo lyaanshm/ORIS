@@ -1,7 +1,8 @@
 from animal import Animal
 
-class OtherWildlife(Animal):
-    """Represents other wildlife at the rehabilitation centre."""
+class OtherWildlife(Animal):#[R1] Classes & objects #[R5] Inheritance #[R10] Code organisation 
+
+    """Represents other wildlife at the rehabilitation centre."""#[R10] Code organisation 
     ENRICHMENT = {
         "Hornbill": "Fruit puzzle feeders and perches",
         "Sun Bear": "Log feeders and digging pits",
@@ -10,18 +11,18 @@ class OtherWildlife(Animal):
     }
     HEALTH_RESULTS = ["Healthy", "Needs observation", "Sick"]
 
-    def __init__(self, id, name, species, age_group, status, zone, care_note=""):
+    def __init__(self, id, name, species, age_group, status, zone, care_note=""): #[R2] Constructors & state 
         super().__init__(id, name, species, age_group, status, zone, care_note)
         self._health_status = status
 
-    @property
+    @property #[R3] Encapsulation
     def enrichment(self):
         return OtherWildlife.ENRICHMENT.get(self.species, "General enrichment toys")
 
-    def eat(self):
+    def eat(self): #[R6] Polymorphism 	
         return f"{self.name} the {self.species} is eating"
 
-    def health_status(self):
+    def health_status(self):#[R6] Polymorphism 	
         return self._health_status
 
     def health_check(self, result):

@@ -3,23 +3,25 @@ from centre_error import ValidateError
 
 
 @dataclass
-class VisitorSession:
-    """Represents a visitor's booked session at the rehabilitation centre."""
+class VisitorSession: #[R1] Classes & objects 
+    """Represents a visitor's booked session at the rehabilitation centre.""" #[R10] Code organisation 
+
     day: str
     session: str
     places: int
 
-    def __post_init__(self):
+    def __post_init__(self):#[R2] Constructors & state #[R8] Exception handling 
         self.validate()
 
-    @staticmethod
+    @staticmethod#[R7] Class & static methods 
+
     def allowed_sessions():
         return [
             "Morning conservation talk",
             "Afternoon education walk"
         ]
 
-    def validate(self):
+    def validate(self):#[R8] Exception handling 
         if not isinstance(self.day, str) or not self.day.strip():
             raise ValidateError("Day cannot be empty.")
 

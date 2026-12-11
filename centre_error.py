@@ -1,26 +1,34 @@
-class CentreError(Exception):
-    """Base exception for ORIS centre operations."""
+class CentreError(Exception): #[R8] Exception handling  #[R1] Classes & objects #[R5] Inheritance 
 
-    def __init__(self, message):
+    """Base exception for ORIS centre operations.""" #[R10] Code organisation 
+
+
+    def __init__(self, message):#[R2] Constructors & state 
         super().__init__(message)
 
 
-class ValidateError(CentreError):
-    """Raised when input validation fails."""
+class ValidateError(CentreError):#[R8] Exception handling  #[R1] Classes & objects #[R5] Inheritance 
 
-    def __init__(self, message):
+    """Raised when input validation fails.""" #[R10] Code organisation 
+
+
+    def __init__(self, message):#[R2] Constructors & state 
         super().__init__(message)
 
 
-class AccessDenied(CentreError):
-    """Raised when an action is not permitted."""
+class AccessDenied(CentreError):#[R8] Exception handling  #[R1] Classes & objects #[R5] Inheritance 
 
-    def __init__(self, message):
+    """Raised when an action is not permitted.""" #[R10] Code organisation 
+
+
+    def __init__(self, message):#[R2] Constructors & state 
         super().__init__(message)
 
 
-class CapacityError(CentreError):
-    """Raised when capacity limits are exceeded."""
+class CapacityError(CentreError):#[R8] Exception handling  #[R1] Classes & objects  #[R5] Inheritance 
 
-    def __init__(self, message):
+    """Raised when capacity limits are exceeded.""" #[R10] Code organisation 
+
+
+    def __init__(self, message):#[R2] Constructors & state 
         super().__init__(message)

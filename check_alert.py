@@ -1,10 +1,12 @@
 from alert import Alert
 
 
-class CheckAlert(Alert):
-    """Creates health check alerts for animals."""
+class CheckAlert(Alert): #[R1] Classes & objects #[R5] Inheritance 
 
-    def __init__(self):
+    """Creates health check alerts for animals.""" #[R10] Code organisation 
+
+
+    def __init__(self):#[R2] Constructors & state 
         """Initialise a health check alert."""
         super().__init__() #overiding
 

@@ -1,12 +1,13 @@
 
-from animal import Animal
+from animal import Animal 
 
 
-class Orangutan(Animal):
-    """Represents an orangutan undergoing rehabilitation."""
+class Orangutan(Animal):#[R1] Classes & objects  #[R5] Inheritance #[R10] Code organisation 
+
+    """Represents an orangutan undergoing rehabilitation."""#[R10] Code organisation 
     RELEASE_SKILL = 5
 
-    def __init__(self, id, name, stage="Unknown", status="Active",
+    def __init__(self, id, name, stage="Unknown", status="Active",#[R2] Constructors & state 
                  zone="A", weight=0.0, care_note=""):
 
         super().__init__(
@@ -19,38 +20,38 @@ class Orangutan(Animal):
         self._health_status = "Healthy"
         self._skill_list = []
 
-    @property
+    @property #[R3] Encapsulation 
     def weight(self):
         return self._weight
 
-    @property
+    @property #[R3] Encapsulation 
     def skill_level(self):
         return self._skill_level
 
-    @skill_level.setter
+    @skill_level.setter #[R3] Encapsulation 
     def skill_level(self, value):
         if not isinstance(value, int) or isinstance(value, bool) or value < 0:
             raise ValueError("Skill level must be a non-negative integer.")
         self._skill_level = value
 
-    @property
+    @property #[R3] Encapsulation 
     def stage(self):
         return self._stage
 
-    @property
+    @property #[R3] Encapsulation 
     def skill_list(self):
         return self._skill_list
 
-    @property
+    @property #[R3] Encapsulation 
     def enrichment(self):
         if self._skill_level < 3:
             return "Climbing ropes and puzzle feeders"
         return "Foraging challenges and nest building"
 
-    def eat(self):
+    def eat(self): #[R6] Polymorphism 	
         return f"{self.name} is eating."
 
-    def health_status(self):
+    def health_status(self): #[R6] Polymorphism 	
         return self._health_status
 
     def train(self, skill="General training"):
