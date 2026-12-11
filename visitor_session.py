@@ -12,6 +12,7 @@ class VisitorSession:
     def __post_init__(self):
         self.validate()
 
+    # [R7] Static Method: Returns valid visitor session options without requiring instance or class state.
     @staticmethod
     def allowed_sessions():
         return [
