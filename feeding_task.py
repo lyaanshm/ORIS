@@ -1,8 +1,10 @@
 from care_activity import CareActivity
 
+
 class FeedingTask(CareActivity):
+    """Represents a feeding activity assigned to an animal."""
     def __init__(self, animal_id, day, time, food, ranger_id):
-        super().__init__(animal_id=animal_id, day=day, ranger_id=ranger_id)
+        super().__init__(animal_id, day, ranger_id)
         self.time = time
         self.food = food
 
@@ -10,12 +12,27 @@ class FeedingTask(CareActivity):
         return "Feeding"
 
     def validate(self):
-        return (
-            isinstance(self.animal_id, int)
-            and self.animal_id > 0
-            and bool(self.day.strip())
-            and bool(self.time.strip())
-            and bool(self.food.strip())
-            and isinstance(self.ranger_id, int)
-            and self.ranger_id > 0
-        )
+        if (
+            not isinstance(self.animal_id, int)
+            or isinstance(self.animal_id, bool)
+            or self.animal_id <= 0
+        ):
+            return False
+
+        if (
+            not isinstance(self.ranger_id, int)
+            or isinstance(self.ranger_id, bool)
+            or self.ranger_id <= 0
+        ):
+            return False
+
+        if not isinstance(self.day, str) or not self.day.strip():
+            return False
+
+        if not isinstance(self.time, str) or not self.time.strip():
+            return False
+
+        if not isinstance(self.food, str) or not self.food.strip():
+            return False
+
+        return True

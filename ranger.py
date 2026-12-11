@@ -1,5 +1,5 @@
-
 class Ranger:
+    """Represents a ranger responsible for animal care."""
     total_rangers = 0
 
     def __init__(self, ranger_id, name, role):
@@ -40,9 +40,11 @@ class Ranger:
         return cls.total_rangers
 
     def feed_animal(self, animal):
-        """Feed an animal and display the feeding result."""
+        # Feed an animal and display the feeding result.
         print(f"{self.name} is feeding {animal.name}.")
-        return animal.eat()
+        result = animal.eat()
+        print(result)
+        return result
 
     def view_lesson(self, lesson):
         """Display the details of a rehabilitation lesson."""

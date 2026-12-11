@@ -1,5 +1,7 @@
+from centre_error import ValidateError, CapacityError
 
 class Enclosure:
+    """Manages animal placement and capacity within an enclosure."""
     def __init__(self, name, capacity):
         self.name = name
         self.animals = []
@@ -12,19 +14,19 @@ class Enclosure:
     @capacity.setter
     def capacity(self, value):
         if not isinstance(value, int) or isinstance(value, bool) or value <= 0:
-            raise ValueError("Capacity must be a positive whole number.")
+            raise ValidateError("Capacity must be a positive whole number.")
 
         if value < len(self.animals):
-            raise ValueError("Capacity cannot be lower than the current number of animals.")
+            raise ValidateError("Capacity cannot be lower than the current number of animals.")
 
         self._capacity = value
 
     def add_animals(self, animal):
         if self.is_full():
-            raise ValueError("The enclosure is already full.")
+            raise CapacityError("The enclosure is already full")
 
         if animal in self.animals:
-            raise ValueError("This animal is already in the enclosure.")
+            raise ValidateError("This animal is already in the enclosure.")
 
         self.animals.append(animal)
         print(f"{animal.name} has been added to {self.name}.")

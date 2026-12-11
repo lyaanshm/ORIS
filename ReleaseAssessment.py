@@ -6,6 +6,7 @@ from centre_error import ValidateError
 
 @dataclass
 class ReleaseAssessment:
+    """Evaluates whether an animal is ready for release."""
     animal: Any
     min_skill: int
     results: str = "Pending"

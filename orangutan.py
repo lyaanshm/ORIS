@@ -1,21 +1,24 @@
+
 from animal import Animal
 
 
 class Orangutan(Animal):
-    RELEASE_SKILL = 5  
+    """Represents an orangutan undergoing rehabilitation."""
+    RELEASE_SKILL = 5
 
-    def __init__(self, id, name, age_group="Unknown", status="Active",
+    def __init__(self, id, name, stage="Unknown", status="Active",
                  zone="A", weight=0.0, care_note=""):
-        super().__init__(id, name, "Orangutan", age_group, status, zone, care_note)
 
-        
+        super().__init__(
+            id, name, "Orangutan", stage, status, zone, care_note
+        )
+
         self._weight = weight
         self._skill_level = 0
-        self._stage = age_group
-        self._health_status = "Healthy"   
+        self._stage = stage
+        self._health_status = "Healthy"
         self._skill_list = []
 
-   
     @property
     def weight(self):
         return self._weight
@@ -24,38 +27,52 @@ class Orangutan(Animal):
     def skill_level(self):
         return self._skill_level
 
+    @skill_level.setter
+    def skill_level(self, value):
+        if not isinstance(value, int) or isinstance(value, bool) or value < 0:
+            raise ValueError("Skill level must be a non-negative integer.")
+        self._skill_level = value
+
     @property
     def stage(self):
         return self._stage
 
     @property
     def skill_list(self):
-        return list(self._skill_list)
+        return self._skill_list
 
-   
     @property
     def enrichment(self):
         if self._skill_level < 3:
             return "Climbing ropes and puzzle feeders"
         return "Foraging challenges and nest building"
 
-   
     def eat(self):
         return f"{self.name} is eating."
 
     def health_status(self):
         return self._health_status
 
-    
     def train(self, skill="General training"):
         self._skill_list.append(skill)
-        self._skill_level += 1
+        self.skill_level += 1
         return f"{self.name} learned: {skill}"
 
     def health_check(self, result="Healthy"):
         self._health_status = result
+        self.status = result
         return f"{self.name}: {self._health_status}"
 
     def is_ready_for_release(self):
-        return (self._skill_level >= Orangutan.RELEASE_SKILL
-                and self._health_status == "Healthy")
+        return (
+            self._skill_level >= Orangutan.RELEASE_SKILL
+            and self._health_status == "Healthy"
+        )
+
+    def respond_to_event(self, event): #DNA B RANDOM EVENT: receives extra shelter
+        if event == "Heavy rainfall":
+            self.care_note = "Extra shelter provided due to heavy rainfall."
+        elif event == "Food shortage":
+            self.care_note = "Alternative food provided due to food shortage."
+
+        return f"{self.name} (Orangutan): {self.care_note}"

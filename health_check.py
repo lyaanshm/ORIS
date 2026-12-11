@@ -1,6 +1,8 @@
 from care_activity import CareActivity
 
+
 class HealthCheck(CareActivity):
+    """Represents a health monitoring activity for an animal."""
     def __init__(self, animal_id, day, observation, ranger_id):
         super().__init__(animal_id, day, ranger_id)
         self.observation = observation
@@ -9,8 +11,27 @@ class HealthCheck(CareActivity):
         return "Health Check"
 
     def validate(self):
-        if self.animal_id <= 0 or self.ranger_id <= 0:
+        if (
+            not isinstance(self.animal_id, int)
+            or isinstance(self.animal_id, bool)
+            or self.animal_id <= 0
+        ):
             return False
-        if not self.day or not self.observation:
+
+        if (
+            not isinstance(self.ranger_id, int)
+            or isinstance(self.ranger_id, bool)
+            or self.ranger_id <= 0
+        ):
             return False
+
+        if not isinstance(self.day, str) or not self.day.strip():
+            return False
+
+        if (
+            not isinstance(self.observation, str)
+            or not self.observation.strip()
+        ):
+            return False
+
         return True

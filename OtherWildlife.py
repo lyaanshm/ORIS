@@ -1,6 +1,7 @@
 from animal import Animal
 
 class OtherWildlife(Animal):
+    """Represents other wildlife at the rehabilitation centre."""
     ENRICHMENT = {
         "Hornbill": "Fruit puzzle feeders and perches",
         "Sun Bear": "Log feeders and digging pits",
@@ -11,7 +12,7 @@ class OtherWildlife(Animal):
 
     def __init__(self, id, name, species, age_group, status, zone, care_note=""):
         super().__init__(id, name, species, age_group, status, zone, care_note)
-        self._health_status = "Healthy"
+        self._health_status = status
 
     @property
     def enrichment(self):
@@ -28,3 +29,11 @@ class OtherWildlife(Animal):
             return f"Invalid result: {result}"
         self._health_status = result
         return f"{self.name}: {self._health_status}"
+
+    def respond_to_event(self, event): #DNA B RANDOM EVENT: receives habitat protection
+        if event == "Heavy rainfall":
+            self.care_note = "Habitat protection provided due to heavy rainfall."
+        elif event == "Food shortage":
+            self.care_note = "Alternative feeding arrangements provided."
+
+        return f"{self.name} ({self.species}): {self.care_note}"

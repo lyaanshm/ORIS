@@ -1,6 +1,7 @@
 from abc import ABC, abstractmethod
 
 class Animal(ABC):
+    """Abstract parent class representing animals at the rehabilitation centre."""
     
     total_animals = 0
 

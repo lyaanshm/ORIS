@@ -1,2 +1,10 @@
 __pycache__/
-*.pyc
+*.py[cod]
+venv/
+.venv/
+.vscode/
+*_backup.py
+*_backup2.py
+*_old.py
+*.bak
+*.tmp
